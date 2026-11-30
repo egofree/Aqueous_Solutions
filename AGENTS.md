@@ -58,10 +58,17 @@ duplicate or a missing number.
 Commit under a real identity. For the project owner's clones this is
 `Mike Matthews <4124269+egofree@users.noreply.github.com>`, set in the clone's
 own `.git/config` (`git config user.name` and `git config user.email`), not
-taken from a machine-wide setting. `scripts/check_all.sh` fails when
-`user.email` is unset or is a placeholder address. `.mailmap` maps earlier
-placeholder identities to the owner; add a line there rather than rewriting
-history.
+taken from a machine-wide setting. That identity is pinned, once, in
+`scripts/commit_identity`. `scripts/check_all.sh` sources
+`scripts/check_identity.sh`, which fails unless the effective author and
+committer identities (`git var`, so environment overrides count) equal it
+and every commit in the whole history of HEAD carries it, exactly, as author
+and committer. Replace objects and grafts are ignored and a shallow clone is
+refused. The pre-push hook that `scripts/install_pre_push_hook.sh` installs
+runs the same check on every pushed commit, then `scripts/check_all.sh`, then
+`git lfs pre-push`. A merge made in the GitHub web interface fails the check;
+merge locally. Commits made under earlier placeholder identities were
+rewritten to the owner's identity on 2026-11-29.
 
 ## Writing style
 

@@ -4,7 +4,7 @@ Date: 2026-10-29. Files: `docs-authority/_rev_stamp.py`, `docs-authority/DERIVED
 
 ## Finding
 
-`scripts/check_all.sh --full` failed at the idempotency step on `main` (9799dc3b). One cause was the derived file register: `_rev_stamp.py` stamped every uncommitted derived file "working tree" before it looked at whether the regeneration had vouched for the file. A full regeneration run before a commit therefore wrote "working tree" rows, and the same regeneration run after the commit wrote graph commit rows, so the register could never reproduce itself across the commit that carried it. The project worked around this with follow-up commits that only refreshed derived files.
+`scripts/check_all.sh --full` failed at the idempotency step on `main` (4dbd68e2). One cause was the derived file register: `_rev_stamp.py` stamped every uncommitted derived file "working tree" before it looked at whether the regeneration had vouched for the file. A full regeneration run before a commit therefore wrote "working tree" rows, and the same regeneration run after the commit wrote graph commit rows, so the register could never reproduce itself across the commit that carried it. The project worked around this with follow-up commits that only refreshed derived files.
 
 ## Change
 

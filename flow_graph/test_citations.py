@@ -34,8 +34,10 @@ def test_rewritten_commit_map():
     m = json.load(open(os.path.join(ROOT, 'docs-authority/rewritten_commits.json')))['map']
     def in_history(s):   # an ancestor of HEAD; a stale local branch may still hold the old objects
         return subprocess.run(['git', 'merge-base', '--is-ancestor', s, 'HEAD'], cwd=ROOT, capture_output=True).returncode == 0
+    reachable = set(subprocess.run(['git', 'rev-list', '--all'], cwd=ROOT, capture_output=True, text=True).stdout.split())
     for old, new in m.items():
-        assert in_history(new), f'mapped commit {new} is not in the history of HEAD'
+        # the map covers every rewritten branch, so a new id may sit on another branch than HEAD (F-20261129-14)
+        assert new in reachable, f'mapped commit {new} is not reachable from any ref'
         assert not in_history(old), f'pre-rewrite commit {old} is in the history of HEAD; it needs no mapping'
 
 
