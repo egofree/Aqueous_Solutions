@@ -4,7 +4,7 @@
 the calcium- and magnesium-pot builders asserted on schedule rows their PLACE
 records did not place — `['N10']` in `models/mfg/CA_POT/ca_pot.py`, then
 `['N11']` in `models/mfg/MG_POT/mg_pot.py`. Both rows landed with the
-instrument-index controls wave (commit 0ec28e7ca, the four new units' loops)
+instrument-index controls wave (commit 90ad198b0, the four new units' loops)
 and name the BRINE_CRYS recovery route (the X-QA-11 dock-import round):
 
 - CA_POT N10, "crystallized CaCl2 to the calcium pot (recovered, was the dock
@@ -34,7 +34,7 @@ whole cad group green, and the cad group includes cad_mfg_models.
 
 ## EW draw scripts: the dropped params read
 
-The same regeneration exposed a second landed break: commit 89d57cfc4 (X-QA-18
+The same regeneration exposed a second landed break: commit af0c2682e (X-QA-18
 step 3) removed `P = json.loads((HERE / "params.json").read_text())` — its own
 comment read "draw scripts read it" — from the nine `models/mfg/EW_*/ew_*.py`
 builders without updating the `draw_ew_*.py` readers, which still unpack

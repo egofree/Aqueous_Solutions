@@ -1,0 +1,4 @@
+# The commit identity of this repository, as "Name <email>". Every commit not
+# yet on origin/main carries exactly this identity as author and as committer;
+# scripts/check_identity.sh reads it from this file and nowhere else.
+Mike Matthews <4124269+egofree@users.noreply.github.com>

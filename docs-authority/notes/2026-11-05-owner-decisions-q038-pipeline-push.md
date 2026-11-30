@@ -48,7 +48,7 @@ consistent with the other rulings on this page. Timing: after qa-audit.
 ## Push of qc/batch-1-farm-design-tool-placement
 
 APPROVED (owner, 2026-11-05). Fast-forward push to origin, including Git LFS
-objects. Confirm origin tip is still `789c05529` and is an ancestor of HEAD
+objects. Confirm origin tip is still `87827fc8b` and is an ancestor of HEAD
 before the push. Never push `refs/review-backup/*`, the stashes, or `eca4e87`.
 Do not force-push. The merge of this branch into `main` still needs a separate
 owner go. Report the resulting tip hash and any LFS or quota errors.

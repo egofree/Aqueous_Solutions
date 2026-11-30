@@ -43,7 +43,7 @@ from _rev_m_closure_study import (A_RM_CE, A_RM_H2_CATCH, A_RM_ENTRAIN, A_RM_RIN
                                   CP_L, DHE, RevM, ceil_step, h2o_sat_per_kg_gas)
 
 REPO = os.path.abspath(os.path.join(HERE, ".."))
-REVM_REF = "fa9ac07"          # Rev M commit (local, share main)
+REVM_REF = "3643ac96e"          # Rev M commit (local, share main)
 M = er.M
 N_E = er.N_E
 EW_METALS = er.EW_METALS

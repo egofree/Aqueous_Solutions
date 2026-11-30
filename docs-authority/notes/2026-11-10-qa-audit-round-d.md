@@ -27,7 +27,7 @@ snapshot is left in its honest post-convergence state for Quality Control.
 
 ## 2. What the round ported
 
-The tracked content of live `stash@{0}` (base `65c2d11f`) and its ten untracked modules were
+The tracked content of live `stash@{0}` (base `8f6b273d`) and its ten untracked modules were
 extracted into the snapshot read-only (`stash show -p | git apply` and `archive stash@{0}^3`),
 never applied to the live stash. The port carries:
 
@@ -109,7 +109,7 @@ green, and the remaining failures are exactly these.
 
 | Blocker | Evidence |
 |---|---|
-| `flow_graph/system_tree.yaml` needs one leaf per new unit | `flow_graph/system_tree.py` validate() fails: "graph units missing from tree (3): ACID_PLANT, NAOH_PLANT, SOLV_PLANT". The audit's own family commits hand-edit this file (5b10cf53f, e510b5d6c, 42cc55f7c). With the three leaves added, the probe regeneration completes |
+| `flow_graph/system_tree.yaml` needs one leaf per new unit | `flow_graph/system_tree.py` validate() fails: "graph units missing from tree (3): ACID_PLANT, NAOH_PLANT, SOLV_PLANT". The audit's own family commits hand-edit this file (81b1606bd, 5dcd400be, 7aa0fcf50). With the three leaves added, the probe regeneration completes |
 | `flow_graph/param/solver.py` must integrate the caustic liquor strength | `test_param_misfit` fails: IA-NAOH-MU graph 0.000 vs solved 4.394 kg/d (the import is retired but the solver still books it) and IA-BASE-PPT +1.94 %. The audit's solver differs by 109 lines for this content |
 | `flow_graph/param/materials3.py` roster | `test_sec3_materials` fails: ACID_PLANT carries no section 3 material selection; the audit's materials3 covers the new units |
 | `docs-authority/_internals.py` | `test_internals` fails: the new units hold the task-09 hold text |
@@ -216,7 +216,7 @@ grease id), the heat-ledger findings A-M-453/454/455 in `write_graph.py`, and A-
 own PV cell-line tools id) in `pv_cell_line.py`.
 
 Driver provenance: the four silicon-refining keys the stash omitted are ported from
-`origin/qa-audit` (2756435e) verbatim - `si_refine_yield_TCS_SIEMENS` 0.85,
+`origin/qa-audit` (d9ab7bdf) verbatim - `si_refine_yield_TCS_SIEMENS` 0.85,
 `si_refine_yield_SILANE_FBR` 0.8, `si_refine_kWh_kg_TCS_SIEMENS` 60, `si_refine_kWh_kg_SILANE_FBR`
 20 kWh/kg, Siemens and silane-FBR class values - and registered under A-M-472. The two grease
 kettle temperatures Round D added against ULLMANN_LUBRICANTS now carry their register entry

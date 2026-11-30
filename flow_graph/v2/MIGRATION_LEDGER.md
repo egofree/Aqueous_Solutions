@@ -1,6 +1,6 @@
 # MIGRATION LEDGER - v2 census of the regen stage graph (P0)
 
-Source of truth: `flow_graph/param/regen_manifest.json` on branch `engine-v2` (commit 5a13917f2).
+Source of truth: `flow_graph/param/regen_manifest.json` on branch `engine-v2` (commit 91b12ee21).
 Census date: 2026-11-15. Method: manifest fields + static reading of every stage script
 (docstring, write targets, file opens, note-stamp idiom). No stage was executed.
 
