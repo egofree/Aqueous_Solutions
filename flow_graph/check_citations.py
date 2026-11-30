@@ -8,7 +8,10 @@ Data, not lists in code:
     sector_use rules in docs-authority/retired_names.json for ids that are also ordinary words;
   * retired paths and script names: docs-authority/retired_names.json; beyond that, any repository path a page cites must exist;
   * commits: docs-authority/rewritten_commits.json maps pre-rewrite commit ids to their rewritten ids; any id cited
-    after the word "commit" or "HEAD" must exist in the history.
+    after the word "commit" or "HEAD" must exist in the history. A mapped id is a valid citation in a regen-gated
+    file (regen_gated below: the code, the JSON data and every file the regen manifest, receipt or input manifest
+    names); it is neither reported nor rewritten there, because rewriting it would change regen's inputs or outputs
+    without a regeneration (F-20261129-12). Elsewhere --fix rewrites it to the new id.
 A line that states the history itself ("Former number: ...", "renamed from ...", "formerly ...") is an alias and is allowed,
 as are the files that hold the alias data and the generated register that lists the former numbers.
 
@@ -36,6 +39,34 @@ def tracked():
     return [f for f in git('ls-files').splitlines() if os.path.isfile(os.path.join(ROOT, f))]
 
 
+CODE = ('.py', '.sh', '.scad', '.st')
+
+
+def regen_gated(files):
+    """The tracked files whose bytes regen hashes, reads or writes: code, JSON data, and every path or pattern that
+    regen_manifest.json (graph, stage outputs, amends, invokes, the engine v2 writers and outputs), the regen receipt
+    (vouched patterns and files) or the v2 input manifest (inputs) names. --fix leaves them alone."""
+    man = json.load(open(os.path.join(ROOT, 'flow_graph/param/regen_manifest.json')))
+    pats = {man.get('graph'), 'flow_graph/param/regen_manifest.json'}
+    for s in man.get('stages', []):
+        for k in ('outputs', 'amends', 'invokes'):
+            pats.update(x for x in s.get(k) or [] if isinstance(x, str))
+    ev2 = man.get('engine_v2') if isinstance(man.get('engine_v2'), dict) else {}
+    for k in ('writers', 'outputs'):
+        pats.update(x for x in ev2.get(k) or [] if isinstance(x, str))
+    for key in ('receipt', 'input_manifest_v2'):
+        side = man.get(key)
+        if isinstance(side, str) and os.path.isfile(os.path.join(ROOT, side)):
+            pats.add(side)
+            d = json.load(open(os.path.join(ROOT, side)))
+            for k in ('vouched_patterns', 'vouched_files', 'inputs'):
+                pats.update(x for x in d.get(k) or [] if isinstance(x, str))
+    pats.discard(None)
+    exact = {p for p in pats if not any(c in p for c in '*?[')}
+    globs = [p for p in pats if p not in exact]
+    return {f for f in files if f.endswith(CODE + ('.json',)) or f in exact or any(fnmatch.fnmatch(f, g) for g in globs)}
+
+
 def load():
     sys.path.insert(0, os.path.join(ROOT, 'docs-authority'))
     import _doc_register as reg
@@ -55,6 +86,7 @@ def load():
     man = json.load(open(os.path.join(ROOT, 'flow_graph/param/regen_manifest.json')))
     migrations = [g for n in man['not_stages'] if n['role'] == 'migration' for g in n['scripts']]   # one-time scripts kept as a record
     exempt.add('docs-authority/rewritten_commits.json')
+    exempt.add('flow_graph/v2/legacy_seed.json')   # the frozen v1 seed of engine v2; its bytes are a test fixture (F-20261129-13)
     return former, reissued, sectors, rn['paths'], exempt, migrations, rn['sector_use'], rn.get('names', [])
 
 
@@ -118,7 +150,9 @@ def scan(fix=False):
         if t not in known:
             known[t] = subprocess.run(['git', 'merge-base', '--is-ancestor', t, 'HEAD'], cwd=ROOT, capture_output=True).returncode == 0
         return known[t]
-    for f in tracked():
+    files = tracked()
+    gated = regen_gated(files)
+    for f in files:
         if not f.endswith(TEXT + ('.json',)) or f in exempt or any(fnmatch.fnmatch(f, g) for g in migrations):
             continue
         try:
@@ -136,6 +170,8 @@ def scan(fix=False):
             new = line
             for t in set(HEX.findall(line)):
                 old = next((o for o in old_ids if o.startswith(t)), None)
+                if old and f in gated:
+                    continue   # resolves through rewritten_commits.json; regen-gated bytes stay as they are
                 if old:
                     found.append((f, i + 1, 'pre-rewrite commit', t, old_ids[old][:len(t)]))
                     new = re.sub(r'\b' + t + r'\b', old_ids[old][:len(t)], new)

@@ -14,7 +14,7 @@ Licence: CERN-OHL-S-2.0 for the CAD, the model, the authority documents, the des
 | B+ | Catalogue pointer | AQS-SEC-001 Rev A issued (`SECTOR_DEFINITIONS.md`); §11.1 item 3 closed by catalogue | 2026-10-01 |
 | C | Colony MVS + all ESS | MVS = self-sustaining colony (manufacture, habit, self-copy, scale); all three ESS peers required; disabled ESS → unreclaimed-resource / incomplete-closure gaps | 2026-10-01 |
 | D | unify_then_reshape | Typed plant graph = sole topology authority; fold/project `candidate_mvs`; matplotlib demoted to optional exporters; roadmap A′→B′→C→D→E; 3D FreeCAD bias (Three.js only with written decision); stack re-eval the unpublished planning note STACK_REEVAL_2026-10-01 | 2026-10-01 |
-| E | Unified-engine wiring | Working UI on the unified parametric system: read-only `/system-tree`, `/params`, `/regen-status` endpoints; ParamsPanel / TreeTogglePanel / RegenStatusBadge; four-level sandbox toggles (sector/system/subsystem/unit) resolving most-specific-wins server-side; regen receipt as the provenance the badge reads (commits 5f77bee, f64ad84, fc083f8) | 2026-10-19 |
+| E | Unified-engine wiring | Working UI on the unified parametric system: read-only `/system-tree`, `/params`, `/regen-status` endpoints; ParamsPanel / TreeTogglePanel / RegenStatusBadge; four-level sandbox toggles (sector/system/subsystem/unit) resolving most-specific-wins server-side; regen receipt as the provenance the badge reads (commits e555afc, d970ecb, bde66b4) | 2026-10-19 |
 | F | Sector names | Header revision brought in line with this table (it still said D). Examples use graph Rev AC sector ids (AQS-SEC-001 Rev H): DIGESTER for WET; PV_ARRAY, ZNBR2 and BACKUP_GEN are units in ELEC. No architecture change. | 2026-10-24 |
 | G | Plain language | Rewritten to DOC_STYLE (AQS-DOC-002) for a reader new to the project: purpose and scope merged into §1, terms in §2, captions; counts removed from §13; an internal working rule removed from §10. Decisions unchanged. | 2026-10-24 |
 | H | External source removed | The section on an outdated external planning source and every reference to it removed (open question Q-016 closed by the owner); the licence section is now §3.11. Other decisions unchanged. | 2026-10-24 |
@@ -514,4 +514,4 @@ Sandbox switches exist at four levels: `sector_enabled`, `system_enabled`, `subs
 
 `/regen-status` reads `flow_graph/derived/_regen_receipt.json`, which `python3 -m flow_graph.param.regen` writes. It checks staleness with the same evaluator (`--check-only`), so a GET request has no side effects.
 
-Details of the panels and of the precedence rule are in `design_tool/README.md` and `design_tool/web/README.md`. The implementing commits are 5f77bee (tree), f64ad84 (regeneration) and fc083f8 (interface).
+Details of the panels and of the precedence rule are in `design_tool/README.md` and `design_tool/web/README.md`. The implementing commits are e555afc (tree), d970ecb (regeneration) and bde66b4 (interface).

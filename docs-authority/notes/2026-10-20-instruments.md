@@ -3,7 +3,7 @@
 Document number: AQS-PLAN-007 note (working record; no new AQS number).
 
 Authority: X-CTL-01 (AQS-CTL-001 instrument index), X-CTL-03 (AQS-CTL-003 SIF/cause-and-effect) and X-SAF-01 (AQS-SAF-001/008
-HAZOP closure evidence). Graph state: Rev AC fixed point, HEAD 845e9a7 at lane start. Concurrent lanes in the same tree while this
+HAZOP closure evidence). Graph state: Rev AC fixed point, HEAD 84f6990 at lane start. Concurrent lanes in the same tree while this
 ran: duties (§1/§6 sheets), nozzles (csvs), task-plan evidence. No commits (lane order).
 
 ## Why the 62 units owned no loop

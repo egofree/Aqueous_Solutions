@@ -30,17 +30,8 @@ run() {
   if "$@"; then echo "   pass"; else echo "   FAIL"; failed+=("$name"); fi
 }
 
-check_identity() {
-  # A commit must carry a real author identity. A placeholder address left in a
-  # machine-wide Git setting is rejected here before it reaches the history.
-  local email
-  email="$(git config user.email || true)"
-  if [ -z "$email" ]; then echo "   git user.email is not set"; return 1; fi
-  case "$email" in
-    *@example.com|*@example.org|*@example.net|*@local|*@localhost|*.local)
-      echo "   git user.email '$email' is a placeholder; set your own identity"; return 1 ;;
-  esac
-}
+# check_identity: scripts/check_identity.sh (the identity is scripts/commit_identity).
+. scripts/check_identity.sh
 
 cad_snapshot() {
   # sha256 over the declared CAD outputs (manifest stage cad_mfg_models) of the tree at $1.
@@ -84,10 +75,11 @@ cad_outputs() {
 }
 
 run commit-identity     check_identity
-run tests               python3 -m pytest -q flow_graph/
+run tests               python3 -m pytest -q flow_graph/ scripts/
 run staleness           python3 -m flow_graph.param.regen --check
 run authority-contract  python3 flow_graph/check_authority_contract.py
 run citations           python3 -m flow_graph.check_citations
+run object-refs         python3 -m flow_graph.check_object_refs
 run doc-style           python3 -m flow_graph.check_doc_style
 run site-staleness      python3 -m flow_graph.param.site_outputs --check
 if [ "$full" = 1 ]; then
