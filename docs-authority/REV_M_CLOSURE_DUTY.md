@@ -15,9 +15,9 @@ Licence: CERN-OHL-S-2.0.
 
 AQS-DUTY-010 (Rev L) rated every present edge and left eleven node balances and one species check open (§6 of that note), together with six topology decisions, two heater ratings, the Q4 surplus and the S87/S88 hold. This note resolves each item from first principles and records the result in graph Rev M.
 
-The calculation is `docs-authority/_rev_m_closure_study.py`. It reads the Rev L graph from commit c4e1818 (or `--base FILE`), reruns the AQS-DUTY-010 rating pass, applies the Rev M topology and rates, and checks conservation at every node. `--write` produces the Rev M graph; a rerun reproduces it byte for byte. Each Rev M rate carries `rate_status: study`, a note beginning `AQS-DUTY-011:` and the Rev L value in `params.rev_l_value`. Node off-graph terms move from `params.balance_rev_l` to `params.balance_rev_m`. Retargeted edges carry `params.rev_l_from` / `params.rev_l_to`.
+The calculation is `docs-authority/_rev_m_closure_study.py`. It reads the Rev L graph from commit 325f3d7 (or `--base FILE`), reruns the AQS-DUTY-010 rating pass, applies the Rev M topology and rates, and checks conservation at every node. `--write` produces the Rev M graph; a rerun reproduces it byte for byte. Each Rev M rate carries `rate_status: study`, a note beginning `AQS-DUTY-011:` and the Rev L value in `params.rev_l_value`. Node off-graph terms move from `params.balance_rev_l` to `params.balance_rev_m`. Retargeted edges carry `params.rev_l_from` / `params.rev_l_to`.
 
-AQS-DUTY-010 remains reproducible against its Rev L base: run on a Rev M working tree, `_edge_rating_study.py` loads c4e1818 automatically.
+AQS-DUTY-010 remains reproducible against its Rev L base: run on a Rev M working tree, `_edge_rating_study.py` loads 325f3d7 automatically.
 
 ## 2. Result
 
@@ -471,7 +471,7 @@ Status: closed = within ±1 % with independently derived terms; closed (one term
 
 ```
 cd docs-authority
-python3 _rev_m_closure_study.py --json out/revm.json          # report from Rev L base c4e1818
+python3 _rev_m_closure_study.py --json out/revm.json          # report from Rev L base 325f3d7
 python3 _rev_m_closure_study.py --write ../flow_graph/plant_flow_graph.json
 cd ../flow_graph && python3 export_candidate_mvs.py && python3 check_authority_contract.py
 ```
